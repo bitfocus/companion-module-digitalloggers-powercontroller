@@ -1,54 +1,29 @@
-module.exports = {
-	// ##########################
-	// #### Define Feedbacks ####
-	// ##########################
-	setFeedbacks: function (i) {
-		let self = i
-		let feedbacks = {}
-		
-		const foregroundColor = self.rgb(255, 255, 255) // White
-		const backgroundColorRed = self.rgb(255, 0, 0) // Red
-		const backgroundColorGreen = self.rgb(0, 255, 0) // Green
-		const backgroundColorOrange = self.rgb(255, 102, 0) // Orange
+import { combineRgb } from '@companion-module/base'
+import { getOutletField } from './actions.js'
 
-		feedbacks.outletStatus = {
+export const STATUS_STYLE = { color: combineRgb(255, 255, 255), bgcolor: combineRgb(255, 0, 0) }
+
+export function getFeedbacks(instance, outlets) {
+	return {
+		outletStatus: {
 			type: 'boolean',
-			label: 'Outlet Status',
-			description: 'Indicate if Outlet is in Selected Status',
-			style: {
-				color: foregroundColor,
-				bgcolor: backgroundColorRed,
-			},
+			name: 'Outlet Status',
+			description: 'The outlet is on, or off',
+			defaultStyle: STATUS_STYLE,
 			options: [
+				getOutletField(outlets),
 				{
 					type: 'dropdown',
-					label: 'Outlet',
-					id: 'outlet',
-					default: self.CHOICES_OUTLETS[0].id,
-					choices: self.CHOICES_OUTLETS
-				},
-				{
-					type: 'dropdown',
-					label: 'Indicate in X State',
 					id: 'option',
+					label: 'State',
 					default: 'On',
 					choices: [
 						{ id: 'On', label: 'On' },
-						{ id: 'Off', label: 'Off' }
-					]
-				}
+						{ id: 'Off', label: 'Off' },
+					],
+				},
 			],
-			callback: function (feedback, bank) {
-				let opt = feedback.options;
-				if (self.outlets[(parseInt(opt.outlet) - 1)].outletState === opt.option) {
-					return true;
-				}
-
-				return false;
-			}
-		}
-		
-
-		return feedbacks
+			callback: ({ options }) => instance.device?.outlets[options.outlet - 1]?.state === options.option,
+		},
 	}
 }
