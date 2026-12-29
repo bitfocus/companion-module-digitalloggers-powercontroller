@@ -1,0 +1,28 @@
+{
+	"$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
+	"type": "connection",
+	"id": "digitalloggers-powercontroller",
+	"name": "digitalloggers-powercontroller",
+	"shortname": "Power Controller",
+	"description": "Controls the outlets of Digital Loggers power controllers",
+	"version": "0.0.0",
+	"license": "MIT",
+	"repository": "git+https://github.com/bitfocus/companion-module-digitalloggers-powercontroller.git",
+	"bugs": "https://github.com/bitfocus/companion-module-digitalloggers-powercontroller/issues",
+	"maintainers": [
+		{
+			"name": "Joseph Adams",
+			"email": "josephdadams@gmail.com"
+		}
+	],
+	"runtime": {
+		"type": "node26",
+		"api": "nodejs-ipc",
+		"apiVersion": "0.0.0",
+		"entrypoint": "../src/main.js"
+	},
+	"legacyIds": [],
+	"manufacturer": "Digital Loggers",
+	"products": ["Web Power Switch Pro", "Ethernet Power Controller"],
+	"keywords": ["Power", "Outlet", "PDU"]
+}
